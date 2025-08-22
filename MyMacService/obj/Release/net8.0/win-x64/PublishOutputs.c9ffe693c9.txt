@@ -1,0 +1,7 @@
+D:\tiny_project\MyMacService\obj\Release\net8.0\win-x64\PubTmp\Out\MyMacService.exe
+D:\tiny_project\MyMacService\obj\Release\net8.0\win-x64\PubTmp\Out\appsettings.Development.json
+D:\tiny_project\MyMacService\obj\Release\net8.0\win-x64\PubTmp\Out\appsettings.json
+D:\tiny_project\MyMacService\obj\Release\net8.0\win-x64\PubTmp\Out\MyMacService.dll
+D:\tiny_project\MyMacService\obj\Release\net8.0\win-x64\PubTmp\Out\MyMacService.deps.json
+D:\tiny_project\MyMacService\obj\Release\net8.0\win-x64\PubTmp\Out\MyMacService.runtimeconfig.json
+D:\tiny_project\MyMacService\obj\Release\net8.0\win-x64\PubTmp\Out\MyMacService.pdb

@@ -1,0 +1,7 @@
+D:\Publish\MyMacService\MyMacService.exe
+D:\Publish\MyMacService\appsettings.Development.json
+D:\Publish\MyMacService\appsettings.json
+D:\Publish\MyMacService\MyMacService.dll
+D:\Publish\MyMacService\MyMacService.deps.json
+D:\Publish\MyMacService\MyMacService.runtimeconfig.json
+D:\Publish\MyMacService\MyMacService.pdb

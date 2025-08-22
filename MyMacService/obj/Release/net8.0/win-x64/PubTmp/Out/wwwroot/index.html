@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>MAC 登錄</title>
+<style>body{font-family:sans-serif;max-width:560px;margin:2rem auto}input,button{font-size:1rem;padding:.5rem}</style>
+<h2>MAC 與電腦名稱登錄</h2>
+<form id="f" action="/save" method="post" onsubmit="return go(event)">
+  <label>MAC 位址：<input name="mac" id="mac" required placeholder="00:11:22:33:44:55"></label><br><br>
+  <label>電腦名稱：<input name="name" required placeholder="PC-01"></label><br><br>
+  <button type="submit">儲存</button>
+</form>
+<pre id="out"></pre>
+
+<div id="list">
+    <h2>目前清單</h2>
+    <pre id="listContent">載入中...</pre>
+</div>
+
+<script>
+
+const macInput = document.getElementById('mac');
+
+async function go(e){
+  e.preventDefault();
+  const fd = new FormData(document.getElementById('f'));
+  const r = await fetch('/save', { method:'POST', body:fd });
+  document.getElementById('out').textContent = await r.text();
+    if (r.ok) {
+        // 清空輸入，焦點回到 MAC
+        document.getElementById('f').reset();
+        //macInput.focus();
+
+        // ⬅️ 送出成功後，立即刷新 /List
+        await loadList();
+    }
+  return false;
+    }
+
+    async function loadList() {
+        try {
+            const res = await fetch('/List');
+            const text = await res.text();
+            document.getElementById('listContent').textContent = text || '(目前無資料)';
+        } catch (e) {
+            document.getElementById('listContent').textContent = '載入失敗: ' + e;
+        }
+    }
+
+    // 表單送出後呼叫 /Add
+    document.getElementById('f').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        await fetch('/Add', { method: 'POST', body: formData });
+        await loadList(); // 重新載入清單
+    });
+
+    // 頁面載入時，馬上抓一次清單
+    loadList();
+
+</script>
